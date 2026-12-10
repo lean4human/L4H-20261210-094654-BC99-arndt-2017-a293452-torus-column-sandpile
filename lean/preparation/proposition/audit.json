@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 is included and n = 1 is outside the fixed correction. The two horizontal neighbor occurrences coincide at n = 2.",
+      "clause": "column-domain",
+      "conclusion": "Both stabilization existence and the exact count are required for each allowed column length.",
+      "definitions": "TorusColumnCell is ZMod n × ZMod k on line 5. Both lists in the claim use k = 1, so each site has second coordinate zero.",
+      "dependencies": "The residue class representation uses Mathlib ZMod and the one-element ring ZMod 1. The source NAME points to the torus rule in A249872.",
+      "hypotheses": "The only size hypothesis is 2 ≤ n, and the choice of column width is fixed by the list element type.",
+      "nonvacuity": "The size condition is realized by n = 2, where there is one non-sink site and that site starts with four grains.",
+      "quantifiers": "The outer quantifier is over every natural n with 2 ≤ n. This is exactly the set of integers specified by the frozen lower bound.",
+      "scope_and_credit": "A293452 NAME defines the rectangular table. A293452 FORMULA singles out its first column and issue #10122 fixes the precise n ≥ 2 reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 both horizontal arrivals from the sole non-sink site go to the sink and are absorbed.",
+      "clause": "initial-state-and-sink",
+      "conclusion": "The sink stays at zero along legal prefixes. It receives no grains, and with zero grains it cannot satisfy the threshold to topple.",
+      "definitions": "The zero cell is the pair (0,0). Line 7 assigns zero grains there and four elsewhere, and line 14 discards arrivals at that cell.",
+      "dependencies": "The archived A249872 rule quoted in the dossier specifies both the initial four grains and loss of all grains sent to c[0,0].",
+      "hypotheses": "Every considered sequence starts from this fixed configuration via the fold in torusColumnRun on line 16.",
+      "nonvacuity": "Each allowed column has a non-sink site holding four grains, so at least one initial legal toppling is available.",
+      "quantifiers": "The initialization function assigns a grain count to every site. The coordinate comparison picks a unique sink on every allowed column.",
+      "scope_and_credit": "The initialization and sink follow Lars Blomberg’s A249872 rule as incorporated by Arndt’s A293452 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the two horizontal entries coincide modulo n. Their separate entries give multiplicity two, as in the frozen assumptions.",
+      "clause": "toppling-and-multiplicity",
+      "conclusion": "A legal step subtracts four from the chosen site and adds one per listed occurrence at each non-sink destination.",
+      "definitions": "The two vertical entries of the four-entry neighbor list both equal p at width one. List.count measures occurrences, including repeated entries.",
+      "dependencies": "The torus coordinates use modular addition and subtraction. Exchanging the written order of the two horizontal neighbors leaves List.count unchanged.",
+      "hypotheses": "The subtraction applies at the chosen site. Arrival contributions are suppressed at the zero cell and counted at every other site.",
+      "nonvacuity": "Because each non-sink site has two self-neighbor occurrences in a column, multiplicity already affects the first toppling.",
+      "quantifiers": "For each chosen site p, torusColumnTopple updates the count at every site q by the same rule.",
+      "scope_and_credit": "A249872 supplies the four-neighbor rule. Its single-column specialization and repeated neighbors are recorded in the dossier at lines 32–38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is legal because it has no step. Its endpoint is the initial configuration, which is unstable for n ≥ 2.",
+      "clause": "legality-at-each-step",
+      "conclusion": "The predicate expresses legality of every step in the chosen finite sequence with the precise inclusive threshold.",
+      "definitions": "torusColumnRun folds the updates from the initial state. Evaluating it on L.take i gives the configuration immediately before the next update.",
+      "dependencies": "The historical rule says to choose a cell with at least four grains. The Lean encoding uses the fold, prefix and indexed cell operations.",
+      "hypotheses": "The bound i < L.length ensures selection of a cell from the list. The selected cell must have at least four grains at that moment.",
+      "nonvacuity": "Four grains at each non-sink site make a legal initial step possible. The sink is kept at zero along legal sequences.",
+      "quantifiers": "For every valid list position i, legality requires the threshold at the cell stored at i in the ordered list.",
+      "scope_and_credit": "This clause formalizes legal choice in the imported A249872 dynamics used for the corrected first-column count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height three satisfies stability at a site and height four violates it. The sink at height zero always satisfies it along legal runs.",
+      "clause": "stable-end-state",
+      "conclusion": "An endpoint is stable exactly when there is no cell eligible for another legal toppling.",
+      "definitions": "torusColumnStable states the strict height condition c q < 4. At the end of a legal list c is its complete run.",
+      "dependencies": "Both conjuncts use this same predicate on torusColumnRun L. Mathlib provides the integer order used for the heights.",
+      "hypotheses": "The threshold agrees with the quoted rule to continue until all cells hold fewer than four grains.",
+      "nonvacuity": "Every allowed initial column has a site with height four, so final stability is a substantive requirement.",
+      "quantifiers": "The predicate quantifies over every site, including the zero cell, in the configuration passed to it.",
+      "scope_and_credit": "The stopping criterion comes from A249872 as quoted in the dossier. A293452 uses the term final state in the NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 2 appears in the frozen scope and OEIS example row 2. Its single initial non-sink toppling ends in stability.",
+      "clause": "legal-stabilization-exists",
+      "conclusion": "This conjunct establishes a reachable stable endpoint via legal moves for every allowed column length.",
+      "definitions": "The same list must satisfy torusColumnLegal and yield a torusColumnStable configuration when run from the prescribed start.",
+      "dependencies": "The dossier at lines 36–38 includes reachability in the reading of the number of iterations. The fixed result proves this conjunct.",
+      "hypotheses": "The existence obligation has the outer size hypothesis 2 ≤ n. It assumes neither stabilization nor a preselected order.",
+      "nonvacuity": "The explicit existence conjunct rules out vacuous universality over an empty set of legal stabilizing lists.",
+      "quantifiers": "For each allowed n, the first conjunct requires an existential witness consisting of a finite list of sites.",
+      "scope_and_credit": "The existence obligation makes the corrected count well defined and is part of the target credited to the TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 2 sum has one term equal to one, agreeing with EXAMPLE row 2. The printed A023855(2) equals two.",
+      "clause": "count-for-every-stabilization",
+      "conclusion": "Every legal stabilizing list has the corrected value A023855(n − 1), so the count is independent of the stabilizing order.",
+      "definitions": "The count is L.length. Substituting m = n − 1 in torusColumnA023855 yields the inclusive sum from j = 1 through floor(n/2) of j(n − j).",
+      "dependencies": "A293452 FORMULA links A023855 and gives its finite sum in the link title. Lean uses Finset.Icc for the inclusive endpoints and natural division for the floor.",
+      "hypotheses": "A counted list must be legal at each step and stable at its endpoint. The bound n ≥ 2 gives (n − 1) + 1 = n in the natural numbers.",
+      "nonvacuity": "The first conjunct supplies at least one list to which the second conjunct applies, for each allowed n.",
+      "quantifiers": "For each allowed n, the second conjunct ranges over all finite lists of column sites that satisfy both the legality and final stability conditions.",
+      "scope_and_credit": "Arndt is credited for the printed first-column conjecture. TrureTuring issue #10122 records the shift and the fixed result proves the corrected claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "105c4604db8cb0967bdc5ea2c379833d143b351a41ed3210d3ac300ed367be5b",
+  "repository": "lean4human/L4H-20261210-094654-BC99-arndt-2017-a293452-torus-column-sandpile",
+  "reviewer_operation": "site-review-5iUY0i5PLx9rZ9Y7cEzFoy8Q01yktmHMtHlFWP8yM2w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A293452 has one explicit conjecture in FORMULA, at local HTML line 238. The adjacent square identity at line 236 identifies an existing sequence. The frozen column statement adopts the index correction in issue #10122, supported by the displayed first-column data and reported explicitly in both languages. The audit anchors the column domain, initial state and sink, multiplicity, per-step legality, stability, existence, and universal corrected count to verbatim excerpts of the frozen README and Target.lean.",
+  "source_digest": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6",
+  "target_id": "proposition"
+}

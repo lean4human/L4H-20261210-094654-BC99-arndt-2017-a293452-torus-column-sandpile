@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, take an $n\\times 1$ torus with sites $(i,0)$, where $i$ is taken modulo $n$.",
+      "id": "column-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 2 ≤ n →\n  (∃ L : List (TorusColumnCell n 1), torusColumnLegal L ∧ torusColumnStable (torusColumnRun L)) ∧\n    ∀ L : List (TorusColumnCell n 1), torusColumnLegal L → torusColumnStable (torusColumnRun L) → L.length = torusColumnA023855 (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially each site has four grains except for the sink $(0,0)$, which starts empty and absorbs all grains sent to it.",
+      "id": "initial-state-and-sink",
+      "lean_fragment": "def torusColumnInitial (n k : ℕ) (q : TorusColumnCell n k) : ℤ := if q = 0 then 0 else 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "removes four grains from it, and sends one grain to each of $(i-1,0)$, $(i+1,0)$, $(i,0)$, and $(i,0)$. Count all four occurrences, including coincidences.",
+      "id": "toppling-and-multiplicity",
+      "lean_fragment": "def torusColumnNeighbours {n k : ℕ} (p : TorusColumnCell n k) : List (TorusColumnCell n k) :=\n  [(p.1 + 1, p.2), (p.1 - 1, p.2), (p.1, p.2 + 1), (p.1, p.2 - 1)]\n\ndef torusColumnTopple {n k : ℕ} (c : TorusColumnCell n k → ℤ) (p : TorusColumnCell n k) (q : TorusColumnCell n k) : ℤ :=\n  c q - (if q = p then 4 else 0) +\n    (if q = 0 then 0 else ((torusColumnNeighbours p).count q : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal toppling chooses a site $(i,0)$ holding at least four grains",
+      "id": "legality-at-each-step",
+      "lean_fragment": "def torusColumnRun {n k : ℕ} (L : List (TorusColumnCell n k)) : TorusColumnCell n k → ℤ := L.foldl torusColumnTopple (torusColumnInitial n k)\n\ndef torusColumnLegal {n k : ℕ} (L : List (TorusColumnCell n k)) : Prop :=\n  ∀ (i : ℕ) (h : i < L.length), 4 ≤ torusColumnRun (L.take i) (L.get ⟨i, h⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A configuration is stable if every site holds fewer than four grains.",
+      "id": "stable-end-state",
+      "lean_fragment": "def torusColumnStable {n k : ℕ} (c : TorusColumnCell n k → ℤ) : Prop := ∀ q, c q < 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exists a legal toppling sequence from the initial configuration to a stable configuration",
+      "id": "legal-stabilization-exists",
+      "lean_fragment": "(∃ L : List (TorusColumnCell n 1), torusColumnLegal L ∧ torusColumnStable (torusColumnRun L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that every such sequence has length\n$$\nT(n,1)=A023855(n-1)=\\sum_{j=1}^{\\lfloor n/2\\rfloor} j(n-j).\n$$",
+      "id": "count-for-every-stabilization",
+      "lean_fragment": "def torusColumnA023855 (m : ℕ) : ℕ := ∑ j ∈ Finset.Icc 1 ((m + 1) / 2), j * (m + 1 - j)\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 2 ≤ n →\n  (∃ L : List (TorusColumnCell n 1), torusColumnLegal L ∧ torusColumnStable (torusColumnRun L)) ∧\n    ∀ L : List (TorusColumnCell n 1), torusColumnLegal L → torusColumnStable (torusColumnRun L) → L.length = torusColumnA023855 (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f354d8f997f4829ade43249911f5a82202cf65e",
+  "reading": {
+    "en": {
+      "contribution": "The target states legal reachability of a stable state and gives the exact number of steps for every legal sequence that reaches one, for all column lengths n ≥ 2.",
+      "credit": "Joerg Arndt posed the first-column conjecture in OEIS A293452 in 2017. Lars Blomberg’s A249872 supplies the toppling rule. TrureTuring issue #10122 records the index correction and the fixed theorem proves the resulting claim.",
+      "motivation": "The first column of Arndt’s table asks for the number of moves needed to stabilize a periodic sandpile with a sink on a single column.",
+      "statement": "For each integer $n\\ge 2$, take an $n\\times 1$ torus with sites $(i,0)$, where $i$ is taken modulo $n$. Initially each site has four grains except for the sink $(0,0)$, which starts empty and absorbs all grains sent to it.\n\nA legal toppling chooses a site $(i,0)$ holding at least four grains, removes four grains from it, and sends one grain to each of $(i-1,0)$, $(i+1,0)$, $(i,0)$, and $(i,0)$. Count all four occurrences, including coincidences. A configuration is stable if every site holds fewer than four grains.\n\nShow that there exists a legal toppling sequence from the initial configuration to a stable configuration, and that every such sequence has length\n$$\nT(n,1)=A023855(n-1)=\\sum_{j=1}^{\\lfloor n/2\\rfloor} j(n-j).\n$$\n\nThe OEIS entry prints $A023855(n)$. Its EXAMPLE gives $T(2,1)=1$, whereas $A023855(2)=2$. The formula above uses the corrected index.",
+      "title": "Arndt’s OEIS A293452 torus column sandpile conjecture (corrected index)"
+    },
+    "zh": {
+      "contribution": "对每个列长 n ≥ 2，冻结命题要求存在合法的稳定化序列，并给出每个到达稳定构型的合法序列的精确长度。",
+      "credit": "Joerg Arndt 于 2017 年在 OEIS A293452 提出首列猜想，倒塌规则来自 Lars Blomberg 的 A249872。TrureTuring 的第 10122 号议题记录下标修正，固定 Lean 声明给出修正命题的证明。",
+      "motivation": "Arndt 的 OEIS A293452 表格首列记录带汇点的单列环面沙堆达到稳定构型所需的倒塌次数。",
+      "statement": "对每个整数 $n\\ge 2$，考虑一个 $n\\times 1$ 环面，格点记作 $(i,0)$，第一坐标按模 $n$ 计算。除汇点 $(0,0)$ 外，每个格点初始有四粒沙。汇点初始为空，送往汇点的沙粒均被吸收。\n\n一次合法倒塌选取至少有四粒沙的格点 $(i,0)$，从该点取走四粒沙，并分别向 $(i-1,0)$、$(i+1,0)$、$(i,0)$、$(i,0)$ 各送一粒。四个邻接位置按重数计入。若每个格点上的沙粒均少于四粒，则构型稳定。\n\n证明从初始构型出发，存在到达稳定构型的合法倒塌序列，并且每个这样的序列的长度均为\n$$\nT(n,1)=A023855(n-1)=\\sum_{j=1}^{\\lfloor n/2\\rfloor} j(n-j).\n$$\n\nOEIS 条目把右侧印作 $A023855(n)$。其 EXAMPLE 给出 $T(2,1)=1$，而 $A023855(2)=2$。本题采用上式的修正下标。",
+      "title": "Arndt 的 OEIS A293452 单列环面沙堆猜想（下标修正）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094654-BC99-arndt-2017-a293452-torus-column-sandpile",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the two horizontal occurrences coincide and are both counted, the sum is one, and the OEIS row agrees. The frozen theorem starts at n = 2.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives a finite legal stabilizing sequence. The second gives the length of every such sequence as the inclusive sum of j(n − j) from j = 1 to floor(n/2).",
+      "correspondence": "README lines 5–14 and 22 align with Target.lean lines 5–27. The bilingual request uses the same bounds, sink rule, occurrences, quantifiers and corrected sum.",
+      "definitions": "The Lean model uses ZMod n × ZMod 1 for the column, height zero at its sink and height four elsewhere initially, a list of four neighbor occurrences, and an ordered fold of topplings.",
+      "hypotheses": "The column length is any natural n ≥ 2. A legal move needs at least four grains at the chosen site, and the uniform length statement applies to legal sequences ending with every height below four.",
+      "reviewer": "site-review-5iUY0i5PLx9rZ9Y7cEzFoy8Q01yktmHMtHlFWP8yM2w",
+      "scope": "This review covers the corrected first-column identity and its stabilization obligations. The square specialization at A293452 FORMULA line 236 is a description of the existing square sequence.",
+      "source_statement": "A293452 FORMULA prints T(n,1) = A023855(n). Its EXAMPLE row 2 gives T(2,1) = 1. The frozen README explicitly follows the correction in issue #10122 for n ≥ 2."
+    },
+    "dependencies": "A293452 links to A249872 for the rules and to A023855 for the sum. The frozen Lean file imports Mathlib, and the separate solution cites the pinned TrureTuring theorem.",
+    "domains": "The column length and the count use natural numbers. Sites are residue pairs of width one, and intermediate grain counts in the Lean model are integers.",
+    "nonvacuity": "The universal step count is paired with existence of a legal stabilizing list for each size, and the initial four grains make a non-sink site eligible to topple.",
+    "preparer": "site-publication-6f354d8f997f4829ade43249911f5a82202cf65e",
+    "reviewer": "site-review-5iUY0i5PLx9rZ9Y7cEzFoy8Q01yktmHMtHlFWP8yM2w",
+    "source_sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6",
+    "target_digest": "cd37801a8f25d6552e8716a514066abbe60850d4410850c632acfd265d759598"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joerg Arndt"
+    ],
+    "locator": "OEIS A293452, FORMULA, “Conjecture: T(n,1) = A023855(n).” EXAMPLE, first column of the displayed triangle, in particular the first entry of row 2. The target uses the index correction recorded in TrureTuring issue #10122.",
+    "path": "README.md",
+    "prior_credit": "Joerg Arndt’s OEIS A293452 formulates the first-column conjecture. TrureTuring issue #10122 records the corrected index. The fixed Lean theorem proves existence of a legal stabilization and gives the exact length of every legal stabilization sequence for each n ≥ 2.",
+    "revision": "6f354d8f997f4829ade43249911f5a82202cf65e",
+    "sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6"
+  },
+  "source_digest": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6",
+  "sources": {
+    "README.md": {
+      "sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nabbrev TorusColumnCell (n k : ℕ) := ZMod n × ZMod k\n\ndef torusColumnInitial (n k : ℕ) (q : TorusColumnCell n k) : ℤ := if q = 0 then 0 else 4\n\ndef torusColumnNeighbours {n k : ℕ} (p : TorusColumnCell n k) : List (TorusColumnCell n k) :=\n  [(p.1 + 1, p.2), (p.1 - 1, p.2), (p.1, p.2 + 1), (p.1, p.2 - 1)]\n\ndef torusColumnTopple {n k : ℕ} (c : TorusColumnCell n k → ℤ) (p : TorusColumnCell n k) (q : TorusColumnCell n k) : ℤ :=\n  c q - (if q = p then 4 else 0) +\n    (if q = 0 then 0 else ((torusColumnNeighbours p).count q : ℤ))\n\ndef torusColumnRun {n k : ℕ} (L : List (TorusColumnCell n k)) : TorusColumnCell n k → ℤ := L.foldl torusColumnTopple (torusColumnInitial n k)\n\ndef torusColumnLegal {n k : ℕ} (L : List (TorusColumnCell n k)) : Prop :=\n  ∀ (i : ℕ) (h : i < L.length), 4 ≤ torusColumnRun (L.take i) (L.get ⟨i, h⟩)\n\ndef torusColumnStable {n k : ℕ} (c : TorusColumnCell n k → ℤ) : Prop := ∀ q, c q < 4\n\ndef torusColumnA023855 (m : ℕ) : ℕ := ∑ j ∈ Finset.Icc 1 ((m + 1) / 2), j * (m + 1 - j)\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 2 ≤ n →\n  (∃ L : List (TorusColumnCell n 1), torusColumnLegal L ∧ torusColumnStable (torusColumnRun L)) ∧\n    ∀ L : List (TorusColumnCell n 1), torusColumnLegal L → torusColumnStable (torusColumnRun L) → L.length = torusColumnA023855 (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "cd37801a8f25d6552e8716a514066abbe60850d4410850c632acfd265d759598"
+  },
+  "target_id": "proposition"
+}
