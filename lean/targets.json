@@ -24,6 +24,30 @@
           "value": "列长决定稳定化所需的倒塌次数。该公式给出了每种到达稳定构型的合法倒塌次序的精确步数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the two horizontal occurrences coincide and are both counted, the sum is one, and the OEIS row agrees. The frozen theorem starts at n = 2.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives a finite legal stabilizing sequence. The second gives the length of every such sequence as the inclusive sum of j(n − j) from j = 1 to floor(n/2).",
+          "correspondence": "README lines 5–14 and 22 align with Target.lean lines 5–27. The bilingual request uses the same bounds, sink rule, occurrences, quantifiers and corrected sum.",
+          "definitions": "The Lean model uses ZMod n × ZMod 1 for the column, height zero at its sink and height four elsewhere initially, a list of four neighbor occurrences, and an ordered fold of topplings.",
+          "hypotheses": "The column length is any natural n ≥ 2. A legal move needs at least four grains at the chosen site, and the uniform length statement applies to legal sequences ending with every height below four.",
+          "reviewer": "site-review-5iUY0i5PLx9rZ9Y7cEzFoy8Q01yktmHMtHlFWP8yM2w",
+          "scope": "This review covers the corrected first-column identity and its stabilization obligations. The square specialization at A293452 FORMULA line 236 is a description of the existing square sequence.",
+          "source_statement": "A293452 FORMULA prints T(n,1) = A023855(n). Its EXAMPLE row 2 gives T(2,1) = 1. The frozen README explicitly follows the correction in issue #10122 for n ≥ 2."
+        },
+        "dependencies": "A293452 links to A249872 for the rules and to A023855 for the sum. The frozen Lean file imports Mathlib, and the separate solution cites the pinned TrureTuring theorem.",
+        "domains": "The column length and the count use natural numbers. Sites are residue pairs of width one, and intermediate grain counts in the Lean model are integers.",
+        "evidence": {
+          "audit_sha256": "9f78519edfda44efa90f5b8cf27538541191ab9427efc3bc2b1875693b5a78a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "105c4604db8cb0967bdc5ea2c379833d143b351a41ed3210d3ac300ed367be5b"
+        },
+        "nonvacuity": "The universal step count is paired with existence of a legal stabilizing list for each size, and the initial four grains make a non-sink site eligible to topple.",
+        "preparer": "site-publication-6f354d8f997f4829ade43249911f5a82202cf65e",
+        "reviewer": "site-review-5iUY0i5PLx9rZ9Y7cEzFoy8Q01yktmHMtHlFWP8yM2w",
+        "source_sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6",
+        "target_digest": "cd37801a8f25d6552e8716a514066abbe60850d4410850c632acfd265d759598"
+      },
       "source": {
         "authors": [
           "Joerg Arndt"
@@ -34,7 +58,7 @@
         "revision": "6f354d8f997f4829ade43249911f5a82202cf65e",
         "sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd37801a8f25d6552e8716a514066abbe60850d4410850c632acfd265d759598"
     }
   }
