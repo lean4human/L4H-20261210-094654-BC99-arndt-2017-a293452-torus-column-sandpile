@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094654-BC99-arndt-2017-a293452-torus-column-sandpile",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, take an $n\\times 1$ torus with sites $(i,0)$, where $i$ is taken modulo $n$. Initially each site has four grains except for the sink $(0,0)$, which starts empty and absorbs all grains sent to it.\n\nA legal toppling chooses a site $(i,0)$ holding at least four grains, removes four grains from it, and sends one grain to each of $(i-1,0)$, $(i+1,0)$, $(i,0)$, and $(i,0)$. Count all four occurrences, including coincidences. A configuration is stable if every site holds fewer than four grains.\n\nShow that there exists a legal toppling sequence from the initial configuration to a stable configuration, and that every such sequence has length\n$$\nT(n,1)=A023855(n-1)=\\sum_{j=1}^{\\lfloor n/2\\rfloor} j(n-j).\n$$\n\nThe OEIS entry prints $A023855(n)$. Its EXAMPLE gives $T(2,1)=1$, whereas $A023855(2)=2$. The formula above uses the corrected index.",
+          "title": "Arndt’s OEIS A293452 torus column sandpile conjecture (corrected index)",
+          "value": "The column length alone determines the work needed for stabilization. The formula gives the exact number of topplings for every legal order that reaches stability."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，考虑一个 $n\\times 1$ 环面，格点记作 $(i,0)$，第一坐标按模 $n$ 计算。除汇点 $(0,0)$ 外，每个格点初始有四粒沙。汇点初始为空，送往汇点的沙粒均被吸收。\n\n一次合法倒塌选取至少有四粒沙的格点 $(i,0)$，从该点取走四粒沙，并分别向 $(i-1,0)$、$(i+1,0)$、$(i,0)$、$(i,0)$ 各送一粒。四个邻接位置按重数计入。若每个格点上的沙粒均少于四粒，则构型稳定。\n\n证明从初始构型出发，存在到达稳定构型的合法倒塌序列，并且每个这样的序列的长度均为\n$$\nT(n,1)=A023855(n-1)=\\sum_{j=1}^{\\lfloor n/2\\rfloor} j(n-j).\n$$\n\nOEIS 条目把右侧印作 $A023855(n)$。其 EXAMPLE 给出 $T(2,1)=1$，而 $A023855(2)=2$。本题采用上式的修正下标。",
+          "title": "Arndt 的 OEIS A293452 单列环面沙堆猜想（下标修正）",
+          "value": "列长决定稳定化所需的倒塌次数。该公式给出了每种到达稳定构型的合法倒塌次序的精确步数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joerg Arndt"
+        ],
+        "locator": "OEIS A293452, FORMULA, “Conjecture: T(n,1) = A023855(n).” EXAMPLE, first column of the displayed triangle, in particular the first entry of row 2. The target uses the index correction recorded in TrureTuring issue #10122.",
+        "path": "README.md",
+        "prior_credit": "Joerg Arndt’s OEIS A293452 formulates the first-column conjecture. TrureTuring issue #10122 records the corrected index. The fixed Lean theorem proves existence of a legal stabilization and gives the exact length of every legal stabilization sequence for each n ≥ 2.",
+        "revision": "6f354d8f997f4829ade43249911f5a82202cf65e",
+        "sha256": "f4a85ca0ed64faea54cccbef5f45f1dc79e56a6a98b74c804ee54e9e7fcf23f6"
+      },
+      "state": "preparing",
+      "target_digest": "cd37801a8f25d6552e8716a514066abbe60850d4410850c632acfd265d759598"
+    }
+  }
 }
